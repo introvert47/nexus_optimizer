@@ -36,41 +36,6 @@ pip install -r requirements.txt
 python -m nexus_optimizer.main
 ```
 
-For lightweight terminal mode:
-
-```bash
-python -m nexus_optimizer.main --cli
-```
-
----
-
-## How to Upload to GitHub
-
-1. Extract the contents of `nexus_optimizer_v2.5.zip` directly into your local repo folder so `nexus_optimizer/`, `run.ps1`, `requirements.txt`, and `README.md` sit at the root of the repository.
-2. Open a terminal inside that folder and run:
-
-```bash
-git init
-git add .
-git commit -m "Upgrade to Nexus Optimizer v2.5"
-git branch -M main
-git remote add origin https://github.com/introvert47/nexus_optimizer.git
-git push -u origin main --force
-```
-
-*(If you already cloned your repo, skip `git init` and `git remote add origin`, and just run `git add .`, `git commit -m "Upgrade to Nexus Optimizer v2.5"`, and `git push`.)*
-
----
-
-## Optional: Build Standalone `.exe`
-
-```bash
-pip install pyinstaller
-python -c "open('launch.py','w').write('from nexus_optimizer.main import main\nmain()\n')"
-pyinstaller --noconfirm --onefile --windowed --name NexusOptimizer launch.py
-```
-
----
 
 ## Bugs Fixed From v1
 
