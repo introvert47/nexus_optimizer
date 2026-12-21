@@ -210,8 +210,15 @@ class NexusApp:
         )
 
     def _build_layout(self):
+        self.statusbar = tk.Frame(self.root, bg=SIDEBAR, height=28, padx=16)
+        self.statusbar.pack(side="bottom", fill="x")
+        self.status_left = tk.Label(self.statusbar, text="Ready", bg=SIDEBAR, fg=MUTED, font=("Segoe UI", 8))
+        self.status_left.pack(side="left", pady=5)
+        self.status_right = tk.Label(self.statusbar, text="Uptime: — · Procs: —", bg=SIDEBAR, fg=MUTED, font=("Segoe UI", 8))
+        self.status_right.pack(side="right", pady=5)
+
         body = tk.Frame(self.root, bg=BG)
-        body.pack(fill="both", expand=True)
+        body.pack(side="top", fill="both", expand=True)
 
         # Left Sidebar
         self.sidebar = tk.Frame(body, bg=SIDEBAR, width=220)
@@ -289,14 +296,6 @@ class NexusApp:
             "diagnostics": self._build_diagnostics(),
             "settings": self._build_settings(),
         }
-
-        # Bottom Status Bar
-        self.statusbar = tk.Frame(self.root, bg=SIDEBAR, height=28, padx=16)
-        self.statusbar.pack(side="bottom", fill="x")
-        self.status_left = tk.Label(self.statusbar, text="Ready", bg=SIDEBAR, fg=MUTED, font=("Segoe UI", 8))
-        self.status_left.pack(side="left", pady=5)
-        self.status_right = tk.Label(self.statusbar, text="Uptime: — · Procs: —", bg=SIDEBAR, fg=MUTED, font=("Segoe UI", 8))
-        self.status_right.pack(side="right", pady=5)
 
     def show_page(self, key: str):
         for frame in self.pages.values():
@@ -622,7 +621,8 @@ class NexusApp:
         ts = datetime.datetime.now().strftime("%H:%M:%S")
         self.log_box.insert("end", f"[{ts}] {msg}\n")
         self.log_box.see("end")
-        self.status_left.configure(text=msg[:90])
+        if hasattr(self, "status_left"):
+            self.status_left.configure(text=msg[:90])
 
     def on_engine_state(self, st: dict):
         if st.get("boost_active"):
