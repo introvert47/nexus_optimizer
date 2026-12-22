@@ -1,48 +1,39 @@
 # Nexus Optimizer v2.5
 
-A safe, reversible Windows gaming & system optimizer with a modern dark Python UI (**Canvas ring gauges**, **live CPU/RAM sparkline chart**, **Process Manager**, and zero PyQt/Electron bloat).
+A safe, reversible Windows gaming and system optimizer with a modern dark Python UI.
 
-Unlike typical "one-click optimizers" that permanently alter priorities, wipe useful caches like Prefetch, or break Windows services, **Nexus Optimizer v2.5** snapshots every change and **automatically restores your original power plan and process priorities** when your game closes or when you exit.
+Unlike typical optimizers that permanently change priorities or break Windows services, **Nexus Optimizer** snapshots every tweak and **automatically restores your original power plan and process priorities** when your game closes or when you exit.
 
 ---
 
-## One-Line Launch (PowerShell as Administrator)
+## Quick Launch (No Install Needed)
+
+1. Press the **Windows Key**, type **PowerShell**.
+2. Right-click **Windows PowerShell** → **Run as Administrator**.
+3. Copy and paste this command, then press **Enter**:
 
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; irm "https://raw.githubusercontent.com/introvert47/nexus_optimizer/main/run.ps1" | iex
 ```
 
-*(Requires Python 3.9+ installed on Windows. The launcher checks for `psutil`, installs it if missing, and starts the GUI.)*
+*(Requires **Python 3.9+** on Windows. The script automatically downloads the latest version, installs `psutil` if needed, and opens the app.)*
 
 ---
 
-## What's New in v2.5
+## Features
 
-- **Upgraded Modern Dashboard UI:** Custom Canvas circular **Ring Gauges** for CPU, RAM, System Drive, and **Health Score (0–100)**, plus a rolling **Live CPU & RAM Sparkline Chart**, bottom status bar (uptime, active processes, rollback count), and **Accent Theme Switcher** (**Violet**, **Cyan**, **Emerald**, **Amber**).
-- **Live Process Manager Tab:** Search and sort active processes by **RAM** or **CPU**, then safely **Boost (High)**, **Lower (Below Normal)**, **Trim Working Set**, or **End Task** (with strict protection for Windows system-critical processes).
-- **Gaming Readiness Check:** One-click check of Admin status, active power plan, available RAM, free disk space, reclaimable temp junk, and Health Score.
-- **Export Diagnostic Report:** Save a clean `.txt` or `.json` snapshot of your system metrics, active power plan, rollback items, and activity log.
-- **Game Booster (With Automatic Rollback):** Editable Game Watchlist (`.exe` browser) and Soft-Throttle list. Safely elevates games to **High** (never **Realtime**), softly lowers background apps to **Below Normal**, switches to **Ultimate / High Performance** power plan, trims idle RAM, and **auto-restores everything on exit**.
-- **Smart Cleaner (Dry-Run First):** Scans first and shows exact file counts & reclaimable **MB/GB** before deleting. Prefetch cleanup is optional and **OFF by default** because Windows uses it to speed up app launches.
-- **Startup & Network:** Read-only Windows Startup entry inspector and one-click **Flush DNS**.
-- **Non-Blocking Diagnostics:** Streams live output from `SFC /scannow`, `DISM /RestoreHealth`, and read-only `CHKDSK C:` with a **Cancel** button.
+* **Dashboard:** Live circular gauges for **CPU**, **RAM**, **System Drive**, and **Health Score (0–100)**, rolling **CPU & RAM sparkline graph**, uptime & process counter, **Readiness Check**, and **Export Report** (`.txt` / `.json`).
+* **Game Booster (Auto-Rollback):** Add any game `.exe` to the watchlist. When launched, Nexus safely elevates it to **High** priority, softly lowers background apps to **Below Normal** (safe for Discord/voice chat), switches to **Ultimate / High Performance** power plan, and trims idle RAM — then **restores everything automatically** when you close the game.
+* **Process Manager:** Search and sort active processes by **RAM** or **CPU**. Boost, lower priority, trim working set, or end tasks safely (system-critical Windows processes are protected).
+* **Smart Cleaner (Dry-Run First):** Scans first and shows exact file counts and reclaimable space before deleting anything. Prefetch cleanup is optional and **OFF by default**.
+* **Startup & Network:** Inspect Windows Startup apps (Registry & Startup Folder) and flush your DNS cache in one click.
+* **Diagnostics:** Run **SFC `/scannow`**, **DISM `/RestoreHealth`**, and read-only **CHKDSK `C:`** with live streaming output and a **Cancel** button.
+* **Themes:** Switch between **Violet**, **Cyan**, **Emerald**, and **Amber** accent colors in Settings.
 
 ---
 
-## Local Run
+## Requirements
 
-```bash
-pip install -r requirements.txt
-python -m nexus_optimizer.main
-```
-
-
-## Bugs Fixed From v1
-
-1. **`proc.set_priority()` crash:** Replaced nonexistent `psutil` method with proper Windows `SetPriorityClass` / `psutil.nice()`.
-2. **Unused managers:** Wired `PowerManager`, `MemoryManager`, and `SchedulerManager` directly into `OptimizationEngine`.
-3. **`PowerGetActiveScheme` memory bug:** Fixed wrong `LPWSTR` signature to `POINTER(GUID)` with proper `kernel32.LocalFree()` cleanup.
-4. **No rollback:** Added full PID priority and power-plan snapshots with automatic restoration.
-5. **PyInstaller `-c` breakage:** Replaced detached `sys.executable -c` hack with a clean in-process daemon thread.
-6. **`SafeHandle` check bug:** Fixed `wintypes.HANDLE(-1)` comparison against Python `int -1`.
-7. **Blind Prefetch wiping & missing space preview:** Added dry-run byte scanning and moved Prefetch to opt-in (off by default).
+* Windows 10 or Windows 11
+* Python 3.9+ (added to `PATH`)
+* Administrator privileges (for power-plan switching, priority boosting, and system scans)
